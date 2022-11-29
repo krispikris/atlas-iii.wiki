@@ -34,7 +34,7 @@
 * Update | Delete:
   * Users can update a collection by deleting posts in a colllection
 
-## Bonus Features
+## Bonus 
 * AWS Photos
   * Users will be able to upload photos from their computer for posts , etc
 * Google Maps API
