@@ -457,7 +457,7 @@ Adds a comment to post that does not belong to the Current User
 
     ```json
     {
-      "commentId": "Successfully Deleted",
+      "commentId": 1,
       "comment": "This photo is amazing. Well composed and great timing."
     }
     ```
@@ -515,7 +515,7 @@ Deletes an existing comment on Post
 
       ```json
       {
-        "message": "Post could not be found.",
+        "message": "Comment could not be found.",
         "statusCode": 404
       }
       ```
