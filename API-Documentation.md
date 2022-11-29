@@ -334,3 +334,200 @@ Creates Post and redirects to '/posts/:postId'
           "location": "Location is required"
         }
       }
+
+## Update a Post
+Updates Post and returns to the existing post at '/posts/:postId'
+* Require Authentication: True
+* Request
+  * Method: PUT
+  * URL: /api/posts/:postId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     "photo": "http://photo.url",
+     "title": "Chasing Sunsets",
+     "location": "City, State",
+     "description": "The colors were breathtaking.",
+     "tips": "1/500 | f/5.6 | 100",
+    }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "photo": "http://photo.url",
+      "title": "Chasing Sunsets",
+      "location": "City, State",
+      "description": "The colors were breathtaking.",
+      "tips": "1/500 | f/5.6 | 100",
+      "createdAt": "2020-01-01 20:39:36"
+      "updatedAt": "2022-10-10 18:42:30"
+    }
+    ```
+* Error Response: Body Validation Errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "photo": "Photo URL is required.",
+          "title": "Title is required"
+          "location": "Location is required"
+        }
+      }
+* Error Response: Couldn't find Post with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Post could not be found.",
+        "statusCode": 404
+      }
+      ```
+
+## Delete a Post
+Deletes an existing post owned by the current user
+* Require Authentication: True
+* Request
+  * Method: DELETE
+  * URL: /api/posts/:postId
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully Deleted",
+      "StatusCode": 200
+    }
+    ```
+* Error Response: Couldn't find Post with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Post could not be found.",
+        "statusCode": 404
+      }
+      ```
+
+# COMMENTS
+## Create a Comment on an existing Post
+Adds a comment to post that does not belong to the Current User
+* Require Authentication: True
+* Request
+  * Method: POST
+  * URL: /api/posts/:postId/comments
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "comment": "This photo is amazing. Well composed and great timing.",
+    }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "commentId": "Successfully Deleted",
+      "comment": "This photo is amazing. Well composed and great timing."
+    }
+    ```
+* Error Response: Body Validation Error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "comment": "Comment must be less than 255 characters."
+        }
+      }
+      ```
+* Error Response: Couldn't find Post with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Post could not be found.",
+        "statusCode": 404
+      }
+      ```
+
+## Delete a Comment
+Deletes an existing comment on Post
+* Require Authentication: True
+* Request
+  * Method: DELETE
+  * URL: /api/posts/:postId/comments/:commentId
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully Deleted",
+      "StatusCode": 200
+    }
+    ```
+* Error Response: Couldn't find Post with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Post could not be found.",
+        "statusCode": 404
+      }
+      ```
+* Error Response: Couldn't find Comment with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Comment could not be found.",
+        "statusCode": 404
+      }
+      ```
