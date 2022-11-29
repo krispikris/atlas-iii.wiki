@@ -488,6 +488,59 @@ Adds a comment to post that does not belong to the Current User
         "statusCode": 404
       }
       ```
+## Update a Comment
+Updates Comment and returns to the existing post at '/posts/:postId'
+* Require Authentication: True
+* Request
+  * Method: PUT
+  * URL: /api/posts/:post_id/comments/:comment_id
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     "comment": "This is a new comment."
+    }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "comment_id": 10,
+      "comment": "This is a new comment",
+    }
+    ```
+* Error Response: Body Validation Errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "comment": "Comment must be less than 255 characters."
+        }
+      }
+* Error Response: Couldn't find Comment with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Comment could not be found.",
+        "statusCode": 404
+      }
+      ```
 
 ## Delete a Comment
 Deletes an existing comment on Post
