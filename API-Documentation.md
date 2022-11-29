@@ -172,3 +172,165 @@ Creates a new user, logs them in as the current user, and returns the current us
         }
       }
       ```
+
+# POSTS
+## Get All Posts
+Returns all posts.
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: /api/session
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "photo": "http://photo.url",
+          "title": "Chasing Sunsets",
+          "location": "City, State",
+          "description": "The colors were breathtaking.",
+          "tips": "1/500 | f/5.6 | 100",
+          "createdAt": "2020-01-01 20:39:36"
+          "updatedAt": "2022-10-10 18:42:30"
+        }
+      ]
+    }
+    ```
+
+## Get All Posts uploaded by the Current User
+Returns all posts owned by the current user (post.user_id == current_user.id)
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: /api/posts/current
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "photo": "http://photo.url",
+          "title": "Chasing Sunsets",
+          "location": "City, State",
+          "description": "The colors were breathtaking.",
+          "tips": "1/500 | f/5.6 | 100",
+          "createdAt": "2020-01-01 20:39:36"
+          "updatedAt": "2022-10-10 18:42:30"
+        }
+      ]
+    }
+    ```
+
+## Get Post Details by ID (:postId)
+Returns the details of a photo specified by its ID
+* Require Authentication: False
+* Request
+  * Method: GET
+  * URL: /api/posts/:postId
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "photo": "http://photo.url",
+          "title": "Chasing Sunsets",
+          "location": "City, State",
+          "description": "The colors were breathtaking.",
+          "tips": "1/500 | f/5.6 | 100",
+          "createdAt": "2020-01-01 20:39:36"
+          "updatedAt": "2022-10-10 18:42:30"
+          "Comments": [
+            {
+              "commentId": 1,
+              "userId": 2,
+              "comment": "Wow! What a fantastic view."
+            }
+          ]
+    }
+    ```
+* Error Response: Couldn't find Post with the specified ID
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Post could not be found.",
+        "statusCode": 404
+      }
+      ```
+
+## Create a Post
+Creates Post and redirects to '/posts/:postId'
+* Require Authentication: False
+* Request
+  * Method: POST
+  * URL: /api/posts
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     "photo": "http://photo.url",
+     "title": "Chasing Sunsets",
+     "location": "City, State",
+     "description": "The colors were breathtaking.",
+     "tips": "1/500 | f/5.6 | 100",
+    }
+    ```
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "photo": "http://photo.url",
+      "title": "Chasing Sunsets",
+      "location": "City, State",
+      "description": "The colors were breathtaking.",
+      "tips": "1/500 | f/5.6 | 100",
+      "createdAt": "2020-01-01 20:39:36"
+    }
+    ```
+* Error Response: Body Validation Errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+    * Body:
+
+      ```json
+      {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+          "photo": "Photo URL is required.",
+          "title": "Title is required"
+          "location": "Location is required"
+        }
+      }
