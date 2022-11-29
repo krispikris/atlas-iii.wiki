@@ -26,5 +26,16 @@
 * Update | Delete: 
   * Users can update/delete likes, by clicking the thumb
 
-## 
+## Collections
+* Create | Post: 
+  * Logged-in users can create a collection of posts
+* Read | Get: 
+  * Users can view a collection of posts on a user's profile
+* Update | Delete:
+  * Users can update a collection by deleting posts in a colllection
 
+## Bonus Features
+* AWS Photos
+  * Users will be able to upload photos from their computer for posts , etc
+* Google Maps API
+  * Users can put the exact location of the post taken
