@@ -42,7 +42,7 @@ Logs in a current user with valid credentials and returns the current user's inf
 * Require Authentication: False
 * Request
   * Method: POST
-  * URL: /api/session
+  * URL: /api/auth/login
   * Headers:
     * Content-Type: application/json
     * Body:
@@ -105,7 +105,7 @@ Creates a new user, logs them in as the current user, and returns the current us
 * Require Authentication: False
 * Request
   * Method: POST
-  * URL: /api/users
+  * URL: /api/auth/signup
   * Headers:
     * Content-Type: application/json
     * Body:
@@ -179,7 +179,7 @@ Returns all posts.
 * Require Authentication: True
 * Request
   * Method: GET
-  * URL: /api/session
+  * URL: /api/posts
 * Successful Response
   * Status Code: 200
   * Headers:
@@ -434,8 +434,35 @@ Deletes an existing post owned by the current user
       ```
 
 # COMMENTS
+
+## Get comments from a post (postId)
+Returns all comments on a specific post
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: /api/posts/:postId/comments
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Comments": [
+        {
+          "id": 1,
+          "userId": 1,
+          "post_id": 5,
+          "comment": "Chasing Sunsets"
+        }
+      ]
+    }
+    ```
+
+
 ## Create a Comment on an existing Post
-Adds a comment to post that does not belong to the Current User
+Adds a comment to a post that does not belong to the Current User
 * Require Authentication: True
 * Request
   * Method: POST
@@ -493,7 +520,7 @@ Updates Comment and returns to the existing post at '/posts/:postId'
 * Require Authentication: True
 * Request
   * Method: PUT
-  * URL: /api/posts/:post_id/comments/:comment_id
+  * URL: /api/comments/:comment_id
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -547,7 +574,7 @@ Deletes an existing comment on Post
 * Require Authentication: True
 * Request
   * Method: DELETE
-  * URL: /api/posts/:postId/comments/:commentId
+  * URL: /api/comments/:commentId
 * Successful Response
   * Status Code: 200
   * Headers:
