@@ -1,9 +1,8 @@
 # atlas
 
-## Link to live site
-[atlas](https://atlas-zgku.onrender.com/)
+### Link to live site: [atlas](https://atlas-zgku.onrender.com/)
 
-# Description
+### Description
 * This is a full-stack clone application of the social photography website, Mapify. I wanted to make a website made by a photographer, for photographers. Ever wonder how they got the perfect shot? On atlas, users can put their location, camera settings, and tips on how to best shot, so you can utilize your creative talents!
 
 * On this website, you can sign up as a new user, login, logout, build a profile, and experience beautiful photos from all around the world. You will also have the ability to create new posts and comment on your favorite photos!
