@@ -21,7 +21,7 @@
 ![Discover Page Example](https://res.cloudinary.com/duvgdb8rd/image/upload/v1670250052/atlas/README/04-all-posts_jdpzc7.png)
 
 # Post-Details
-![Post-Details Page Example](https://res.cloudinary.com/duvgdb8rd/image/upload/v1670250052/atlas/README/04-all-posts_jdpzc7.png)
+![Post-Details Page Example](https://res.cloudinary.com/duvgdb8rd/image/upload/v1670250043/atlas/README/07-post-details_xl5r36.png)
 
 # Current User's Posts
 ![Current User's Posts Page Example](https://res.cloudinary.com/duvgdb8rd/image/upload/v1670250043/atlas/README/10-current-user-posts_rijedl.png)
