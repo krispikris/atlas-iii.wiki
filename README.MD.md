@@ -26,6 +26,8 @@
 # Current User's Posts
 ![Current User's Posts Page Example](https://res.cloudinary.com/duvgdb8rd/image/upload/v1670250043/atlas/README/10-current-user-posts_rijedl.png)
 
+New features will include likes, collections, AWS photo, and Google Maps.
+
 # Get Started
 1. Clone Repo : [atlas GitHub repo to clone](https://github.com/krispikris/atlas-iii)
 2. install npm packages
